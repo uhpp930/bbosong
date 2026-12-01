@@ -40,7 +40,6 @@
   </style>
 </head>
 <body>
-  <!-- [암호 입력 화면] -->
   <div id="lockSection" class="container">
     <svg viewBox="0 0 100 100" width="80" height="80" style="display: block; margin: 0 auto;">
       <rect x="35" y="45" width="30" height="40" rx="10" fill="#FFF2CC" stroke="#E7A33C" stroke-width="3" />
@@ -55,7 +54,6 @@
     <button onclick="checkPasscode()">열기</button>
   </div>
 
-  <!-- [메인 어플 화면] -->
   <div id="mainSection" class="container hidden">
     <svg viewBox="0 0 100 100" width="85" height="85" style="display: block; margin: 0 auto;">
       <polygon points="50,15 15,45 85,45" fill="#FFDEB4" stroke="#D38A27" stroke-width="3" stroke-linejoin="round"/>
@@ -71,9 +69,8 @@
     <button onclick="addItem()">✨ 보관 위치 등록하기</button>
 
     <div class="section-title">🔍 어디 있더라?</div>
-    <input type="text" class="search-box" id="search" oninput="searchItems()" placeholder="물건이나 보관 장소를 입력하세요!">
+    <input type="text" class="search-box" id="search" oninput="searchItems()" placeholder="ㄱㅈㄱ, 물건, 장소 검색!">
 
-    <!-- 보기 모드 전환 탭 추가 -->
     <div style="display: flex; gap: 8px; margin-bottom: 15px; justify-content: center;">
       <button id="btnViewItem" onclick="setViewMode('item')" style="width: auto; padding: 8px 16px; font-size: 13px; margin: 0; background-color: #FFDEB4; border-radius: 12px; border: 1.5px solid #FFDEB4;">📋 물품별</button>
       <button id="btnViewLoc" onclick="setViewMode('loc')" style="width: auto; padding: 8px 16px; font-size: 13px; margin: 0; background-color: #FFFDF2; border-radius: 12px; border: 1.5px solid #FFDEB4;">📍 위치별 모아보기</button>
@@ -101,7 +98,22 @@
 
     const FAMILY_PASSWORD = "1234"; 
     let allItems = [];
-    let viewMode = 'item'; // 'item' 또는 'loc'
+    let viewMode = 'item'; 
+
+    // 한글 초성을 추출하는 유틸리티 함수 [1, 2]
+    function getChosung(str) {
+      const cho = ["ㄱ", "ㄲ", "ㄴ", "ㄷ", "ㄸ", "ㄹ", "ㅁ", "ㅂ", "ㅃ", "ㅅ", "ㅆ", "ㅇ", "ㅈ", "ㅉ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"];
+      let result = "";
+      for (let i = 0; i < str.length; i++) {
+        const code = str.charCodeAt(i) - 44032;
+        if (code > -1 && code < 11172) {
+          result += cho[Math.floor(code / 588)];
+        } else {
+          result += str.charAt(i);
+        }
+      }
+      return result.toLowerCase().replace(/\s/g, "");
+    }
 
     window.setViewMode = function(mode) {
       viewMode = mode;
@@ -134,8 +146,18 @@
       const ul = document.getElementById('itemList');
       ul.innerHTML = '';
       
-      const q = document.getElementById('search').value;
-      const filtered = list.filter(i => i.name.includes(q) || i.loc.includes(q));
+      const q = document.getElementById('search').value.toLowerCase().replace(/\s/g, "");
+      const qCho = getChosung(q); // 입력받은 검색어의 초성
+
+      // 일반 검색 및 초성 검색 필터링 로직 [1, 2]
+      const filtered = list.filter(item => {
+        const nameNorm = item.name.toLowerCase().replace(/\s/g, "");
+        const locNorm = item.loc.toLowerCase().replace(/\s/g, "");
+        const nameCho = getChosung(nameNorm);
+        const locCho = getChosung(locNorm);
+
+        return nameNorm.includes(q) || locNorm.includes(q) || nameCho.includes(q) || locCho.includes(q);
+      });
 
       if (viewMode === 'item') {
         filtered.forEach(item => {
@@ -152,7 +174,6 @@
             </li>`;
         });
       } else {
-        // 위치별로 데이터 그룹화
         const grouped = {};
         filtered.forEach(item => {
           if (!grouped[item.loc]) grouped[item.loc] = [];
