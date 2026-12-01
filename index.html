@@ -8,54 +8,50 @@
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: linear-gradient(135deg, #FDFBF7 0%, #F4ECE6 100%);
-      color: #4A3E3D; min-height: 100vh; margin: 0; padding: 24px 16px;
+      background: linear-gradient(135deg, #FFFDF6 0%, #FFF5E5 100%);
+      color: #5D524F; min-height: 100vh; margin: 0; padding: 24px 16px;
       display: flex; flex-direction: column; align-items: center; box-sizing: border-box;
     }
     .container {
-      width: 100%; max-width: 390px;
-      background: rgba(255, 255, 255, 0.85);
+      width: 100%; max-width: 380px; background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      padding: 32px 24px; border-radius: 32px;
-      box-shadow: 0 20px 50px rgba(139, 115, 85, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.6); box-sizing: border-box;
+      padding: 32px 24px; border-radius: 36px;
+      box-shadow: 0 15px 40px rgba(220, 180, 130, 0.15);
+      border: 3px solid #FFF8EC; box-sizing: border-box;
       animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    h1 { font-size: 21px; font-weight: 800; text-align: center; color: #6D4C41; margin: 15px 0 24px 0; letter-spacing: -0.5px; }
+    h1 { font-size: 21px; font-weight: 800; text-align: center; color: #785A48; margin: 15px 0 24px 0; letter-spacing: -0.5px; }
     input, .main-btn {
-      width: 100%; padding: 16px 20px; margin-bottom: 14px; border-radius: 20px;
+      width: 100%; padding: 16px 20px; margin-bottom: 14px; border-radius: 22px;
       box-sizing: border-box; font-size: 15px; transition: all 0.3s ease;
     }
     input {
-      border: 1px solid rgba(216, 203, 187, 0.5); background: rgba(255, 255, 255, 0.9);
+      border: 2px solid #FDF0D5; background: #FFFFFF;
       box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.01);
     }
-    input:focus { outline: none; border-color: #D3A297; background: #FFFFFF; box-shadow: 0 0 0 4px rgba(211, 162, 151, 0.15); }
+    input:focus { outline: none; border-color: #FFA726; background: #FFFDF9; box-shadow: 0 0 0 4px rgba(255, 167, 38, 0.15); }
     .main-btn {
-      background: linear-gradient(135deg, #E2B095 0%, #C88F70 100%); color: #FFFFFF;
-      font-weight: 700; border: none; cursor: pointer; box-shadow: 0 6px 16px rgba(200, 143, 112, 0.22);
+      background: linear-gradient(135deg, #FFA726 0%, #FB8C00 100%); color: #FFFFFF;
+      font-weight: 800; border: none; cursor: pointer; box-shadow: 0 6px 16px rgba(251, 140, 0, 0.2);
     }
-    .main-btn:active { transform: scale(0.98); box-shadow: 0 2px 8px rgba(200, 143, 112, 0.15); }
-    .search-box { background-color: rgba(255, 255, 255, 0.6); border: 1.5px dashed rgba(200, 143, 112, 0.4); }
-    .section-title { font-weight: 700; margin: 20px 0 10px 6px; color: #8C7B75; font-size: 14px; letter-spacing: -0.2px; }
+    .main-btn:active { transform: scale(0.97); }
+    .search-box { background-color: #FFFDF9; border: 2px dashed #FFD180; }
+    .section-title { font-weight: 800; margin: 20px 0 10px 6px; color: #8D7060; font-size: 14px; }
     
-    /* 세련된 탭 버튼 스타일 */
-    .tab-container { display: flex; gap: 6px; margin-bottom: 20px; background: rgba(235, 227, 219, 0.35); padding: 4px; border-radius: 16px; }
+    .tab-container { display: flex; gap: 6px; margin-bottom: 20px; background: #FFF3E0; padding: 4px; border-radius: 18px; }
     .tab-btn {
-      flex: 1; padding: 10px; font-size: 13px; font-weight: 700; border-radius: 12px; border: none;
-      background: transparent; color: #8C7B75; cursor: pointer; transition: all 0.25s ease;
+      flex: 1; padding: 10px; font-size: 13px; font-weight: 800; border-radius: 14px; border: none;
+      background: transparent; color: #8D7060; cursor: pointer; transition: all 0.25s ease;
     }
-    .tab-btn.active { background: #FFFFFF; color: #C88F70; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04); }
+    .tab-btn.active { background: #FFFFFF; color: #FB8C00; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); }
 
-    /* 고급진 리스트 카드 디자인 */
     ul { list-style: none; padding: 0; margin: 0; }
     li {
-      background: rgba(255, 255, 255, 0.7); padding: 16px; margin-bottom: 12px; border-radius: 20px;
-      border: 1px solid rgba(235, 227, 219, 0.5); display: flex; justify-content: space-between; align-items: center;
-      transition: all 0.3s ease;
+      background: #FFFFFF; padding: 16px; margin-bottom: 12px; border-radius: 22px;
+      border: 2px solid #FFF8EC; display: flex; justify-content: space-between; align-items: center;
     }
-    .item-name { font-weight: 700; color: #4A3E3D; display: flex; align-items: center; gap: 10px; font-size: 15px; }
-    .item-loc { font-size: 13px; color: #9E8E87; font-weight: 700; display: flex; align-items: center; gap: 5px; }
+    .item-name { font-weight: bold; color: #5D524F; display: flex; align-items: center; gap: 10px; font-size: 15px; }
+    .item-loc { font-size: 13px; color: #9E8575; font-weight: bold; display: flex; align-items: center; gap: 5px; }
     .hidden { display: none !important; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
   </style>
@@ -63,13 +59,21 @@
 <body>
   <!-- [암호 입력 화면] -->
   <div id="lockSection" class="container">
-    <svg viewBox="0 0 100 100" width="80" height="80" style="display: block; margin: 0 auto;">
-      <rect x="35" y="45" width="30" height="40" rx="10" fill="#FFF8F2" stroke="#C88F70" stroke-width="3" />
-      <rect x="40" y="30" width="20" height="15" rx="3" fill="#E2B095" stroke="#C88F70" stroke-width="3" />
-      <path d="M45,30 C45,20 55,20 55,30" fill="none" stroke="#C88F70" stroke-width="3" />
-      <line x1="43" y1="55" x2="57" y2="55" stroke="#C88F70" stroke-width="2" stroke-linecap="round"/>
-      <line x1="43" y1="65" x2="57" y2="65" stroke="#C88F70" stroke-width="2" stroke-linecap="round"/>
-      <circle cx="45" cy="73" r="2" fill="#C88F70"/><circle cx="55" cy="73" r="2" fill="#C88F70"/>
+    <!-- 베이비빌리 풍 귀여운 아기 얼굴 벡터 일러스트 (SVG) -->
+    <svg viewBox="0 0 120 120" width="95" height="95" style="display: block; margin: 0 auto;">
+      <circle cx="60" cy="62" r="42" fill="#EAE0D5" opacity="0.15"/>
+      <circle cx="60" cy="60" r="40" fill="#FFF2EC" stroke="#D7A48A" stroke-width="2.5" />
+      <circle cx="34" cy="68" r="8" fill="#FFAAA6" opacity="0.65" />
+      <circle cx="86" cy="68" r="8" fill="#FFAAA6" opacity="0.65" />
+      <circle cx="44" cy="58" r="4.5" fill="#4A3E3D" />
+      <circle cx="45.5" cy="56" r="1.5" fill="#FFF" />
+      <circle cx="76" cy="58" r="4.5" fill="#4A3E3D" />
+      <circle cx="77.5" cy="56" r="1.5" fill="#FFF" />
+      <path d="M40,50 Q44,48 48,50" fill="none" stroke="#D7A48A" stroke-width="2" stroke-linecap="round"/>
+      <path d="M72,50 Q76,48 80,50" fill="none" stroke="#D7A48A" stroke-width="2" stroke-linecap="round"/>
+      <path d="M55,68 Q60,74 65,68" fill="none" stroke="#D84315" stroke-width="3.5" stroke-linecap="round" />
+      <path d="M60,20 Q64,12 60,8 C56,12 56,18 60,20" fill="#E2B095" stroke="#D7A48A" stroke-width="2" />
+      <path d="M54,22 Q52,16 56,14" fill="none" stroke="#D7A48A" stroke-width="2" stroke-linecap="round"/>
     </svg>
     <h1>가족 암호 입력</h1>
     <input type="password" id="passcode" placeholder="4자리 암호 입력" pattern="[0-9]*" inputmode="numeric" style="text-align: center; font-size: 20px; letter-spacing: 5px; font-weight: bold;">
@@ -78,13 +82,21 @@
 
   <!-- [메인 어플 화면] -->
   <div id="mainSection" class="container hidden">
-    <svg viewBox="0 0 100 100" width="85" height="85" style="display: block; margin: 0 auto;">
-      <polygon points="50,15 15,45 85,45" fill="#E2B095" stroke="#C88F70" stroke-width="3" stroke-linejoin="round"/>
-      <rect x="25" y="45" width="50" height="45" rx="5" fill="#FFFDF9" stroke="#C88F70" stroke-width="3" />
-      <rect x="42" y="60" width="16" height="30" rx="3" fill="#C88F70" stroke="#C88F70" stroke-width="3" />
-      <circle cx="46" cy="75" r="2" fill="#FFF"/>
-      <rect x="30" y="55" width="10" height="10" rx="2" fill="#FFE0B2" stroke="#C88F70" stroke-width="2" />
-      <rect x="60" y="55" width="10" height="10" rx="2" fill="#FFE0B2" stroke="#C88F70" stroke-width="2" />
+    <!-- 베이비빌리 풍 귀여운 아기 얼굴 벡터 일러스트 (SVG) -->
+    <svg viewBox="0 0 120 120" width="95" height="95" style="display: block; margin: 0 auto;">
+      <circle cx="60" cy="62" r="42" fill="#EAE0D5" opacity="0.15"/>
+      <circle cx="60" cy="60" r="40" fill="#FFF2EC" stroke="#D7A48A" stroke-width="2.5" />
+      <circle cx="34" cy="68" r="8" fill="#FFAAA6" opacity="0.65" />
+      <circle cx="86" cy="68" r="8" fill="#FFAAA6" opacity="0.65" />
+      <circle cx="44" cy="58" r="4.5" fill="#4A3E3D" />
+      <circle cx="45.5" cy="56" r="1.5" fill="#FFF" />
+      <circle cx="76" cy="58" r="4.5" fill="#4A3E3D" />
+      <circle cx="77.5" cy="56" r="1.5" fill="#FFF" />
+      <path d="M40,50 Q44,48 48,50" fill="none" stroke="#D7A48A" stroke-width="2" stroke-linecap="round"/>
+      <path d="M72,50 Q76,48 80,50" fill="none" stroke="#D7A48A" stroke-width="2" stroke-linecap="round"/>
+      <path d="M55,68 Q60,74 65,68" fill="none" stroke="#D84315" stroke-width="3.5" stroke-linecap="round" />
+      <path d="M60,20 Q64,12 60,8 C56,12 56,18 60,20" fill="#E2B095" stroke="#D7A48A" stroke-width="2" />
+      <path d="M54,22 Q52,16 56,14" fill="none" stroke="#D7A48A" stroke-width="2" stroke-linecap="round"/>
     </svg>
     <h1>뽀송하우스 물품 정리</h1>
     <input type="text" id="itemName" placeholder="예: 기저귀, 젖병, 물티슈">
@@ -119,7 +131,7 @@
     const db = getFirestore(app);
     const itemsCol = collection(db, "items");
 
-    const FAMILY_PASSWORD = "1234"; 
+    const FAMILY_PASSWORD = "5789"; 
     let allItems = [];
     let viewMode = 'item'; 
 
@@ -184,11 +196,11 @@
           ul.innerHTML += `
             <li>
               <span class="item-name">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C88F70" stroke-width="2.5" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" fill="#FFF2CC"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FB8C00" stroke-width="2.5" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" fill="#FFF2CC"/></svg>
                 ${item.name}
               </span>
               <span class="item-loc">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9E8E87" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9E8575" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                 ${item.loc}
               </span>
             </li>`;
@@ -202,12 +214,12 @@
 
         for (const loc in grouped) {
           ul.innerHTML += `
-            <li style="flex-direction: column; align-items: flex-start; gap: 10px; background: rgba(255, 255, 255, 0.95);">
-              <span class="item-loc" style="font-size: 15px; color: #C88F70;">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C88F70" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <li style="flex-direction: column; align-items: flex-start; gap: 10px;">
+              <span class="item-loc" style="font-size: 15px; color: #FB8C00;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FB8C00" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                 ${loc}
               </span>
-              <div style="padding-left: 20px; font-size: 14px; line-height: 1.6; color: #5D544F; font-weight: 700;">
+              <div style="padding-left: 20px; font-size: 14px; line-height: 1.6; color: #5D524F; font-weight: bold;">
                 ${grouped[loc].map(name => `🧸 ${name}`).join(', ')}
               </div>
             </li>`;
