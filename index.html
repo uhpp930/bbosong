@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>👶 뽀송하우스 물품 정리</title>
+  <link rel="manifest" href='data:application/manifest+json,{"name":"뽀송하우스","short_name":"뽀송하우스","start_url":".","display":"standalone","background_color":"#FFFDF9","theme_color":"#FFDEB4","icons":[{"src":"https://img.icons8.com/emoji/96/baby-emoji.png","sizes":"96x96","type":"image/png"}]}'>
+  <style>
+    body {
+      font-family: 'Apple SD Gothic Neo', sans-serif;
+      background-color: #FFFDF9; color: #5D544F; margin: 0; padding: 20px;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .container {
+      width: 100%; max-width: 380px; background: #FFFFFF; padding: 24px;
+      border-radius: 28px; box-shadow: 0 10px 25px rgba(244, 218, 178, 0.25);
+      border: 2px solid #FDF0D5; box-sizing: border-box;
+    }
+    h1 { font-size: 22px; text-align: center; color: #E7A33C; margin-bottom: 20px; }
+    .baby-theme { text-align: center; font-size: 2.8rem; margin-bottom: 10px; }
+    input, button {
+      width: 100%; padding: 14px; margin-bottom: 12px; border-radius: 16px;
+      border: 1.5px solid #EAD8C0; box-sizing: border-box; font-size: 15px;
+    }
+    input:focus { outline: none; border-color: #E7A33C; background-color: #FFFDF6; }
+    button {
+      background-color: #FFDEB4; color: #6D4C41; font-weight: bold;
+      border: none; cursor: pointer; transition: background 0.2s;
+    }
+    button:hover { background-color: #F3D1A5; }
+    .search-box { background-color: #FDFBFA; border: 1.5px dashed #FFDEB4; }
+    .section-title { font-weight: bold; margin: 15px 0 8px 5px; color: #8E7F7F; font-size: 14px; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li {
+      background: #FFFDF6; padding: 14px; margin-bottom: 10px; border-radius: 14px;
+      border-left: 6px solid #FFDEB4; display: flex; justify-content: space-between; align-items: center;
+    }
+    .item-loc { font-size: 13px; color: #A09090; font-weight: bold; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <!-- [암호 입력 화면] -->
+  <div id="lockSection" class="container">
+    <div class="baby-theme">🍼🔑🧸</div>
+    <h1>가족 암호 입력</h1>
+    <input type="password" id="passcode" placeholder="4자리 암호 입력" pattern="[0-9]*" inputmode="numeric" style="text-align: center; font-size: 20px; letter-spacing: 5px;">
+    <button onclick="checkPasscode()">열기</button>
+  </div>
+
+  <!-- [메인 어플 화면] -->
+  <div id="mainSection" class="container hidden">
+    <div class="baby-theme">🍼🧸👶</div>
+    <h1>뽀송하우스 물품 정리</h1>
+    <input type="text" id="itemName" placeholder="예: 기저귀, 젖병, 물티슈">
+    <input type="text" id="itemLoc" placeholder="예: 안방 수납장 2단, 싱크대 아래">
+    <button onclick="addItem()">✨ 보관 위치 등록하기</button>
+
+    <div class="section-title">🔍 어디 있더라?</div>
+    <input type="text" class="search-box" id="search" oninput="searchItems()" placeholder="찾고 싶은 물건 이름을 써보세요!">
+
+    <div class="section-title">📋 우리집 물품 목록</div>
+    <ul id="itemList"></ul>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    // 뽀송하우스 데이터베이스 연동값 입력 완료!
+    const firebaseConfig = {
+      apiKey: "AIzaSyDL7vgWC9GEdhyIpX01g0vuMBh-kubNW_I",
+      authDomain: "bbosong-house.firebaseapp.com",
+      projectId: "bbosong-house",
+      storageBucket: "bbosong-house.appspot.com",
+      messagingSenderId: "572222795540",
+      appId: "1:572222795540:web:e9a28e1d67066f19789c01"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const itemsCol = collection(db, "items");
+
+    // 우리 가족만 공유할 비밀번호
+    const FAMILY_PASSWORD = "1234"; 
+
+    let allItems = [];
+
+    window.checkPasscode = function() {
+      const input = document.getElementById("passcode").value;
+      if (input === FAMILY_PASSWORD) {
+        document.getElementById("lockSection").classList.add("hidden");
+        document.getElementById("mainSection").classList.remove("hidden");
+        startListening();
+      } else {
+        alert("비밀번호가 다릅니다! 😢");
+        document.getElementById("passcode").value = '';
+      }
+    }
+
+    function startListening() {
+      onSnapshot(itemsCol, (snapshot) => {
+        allItems = [];
+        snapshot.forEach((doc) => { allItems.push(doc.data()); });
+        renderList(allItems);
+      });
+    }
+
+    window.renderList = function(list) {
+      const ul = document.getElementById('itemList');
+      ul.innerHTML = '';
+      list.forEach(item => {
+        ul.innerHTML += `<li><span>🍼 ${item.name}</span><span class="item-loc">📍 ${item.loc}</span></li>`;
+      });
+    }
+
+    window.addItem = async function() {
+      const name = document.getElementById('itemName').value;
+      const loc = document.getElementById('itemLoc').value;
+      if(!name || !loc) return alert('물건 이름과 보관 위치를 모두 입력해 주세요!');
+      try {
+        await addDoc(itemsCol, { name, loc, createdAt: new Date() });
+        document.getElementById('itemName').value = '';
+        document.getElementById('itemLoc').value = '';
+      } catch (e) { console.error(e); }
+    }
+
+    window.searchItems = function() {
+      const q = document.getElementById('search').value;
+      const filtered = allItems.filter(i => i.name.includes(q));
+      renderList(filtered);
+    }
+  </script>
+</body>
+</html>
