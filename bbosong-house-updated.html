@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#EDF1EA">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="뽀송하우스">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<title>뽀송하우스</title>
+<style>
+:root{--bg:#EDF1EA;--sf:#FBFCFA;--ink:#1F2B25;--sub:#6A786F;--line:#DDE4DB;--ac:#2F6B52;--ac-t:#fff;--ac-soft:#DCEBE2;--warn:#D6451F;--warn-soft:#FBE3DB;--sun:#7A5A00;--sun-soft:#F6E6B4}
+:root[data-palette="peach"]{--bg:#FBF3E8;--sf:#FFFDF9;--ink:#31251D;--sub:#7D695B;--line:#EEDFD0;--ac:#C96A42;--ac-t:#fff;--ac-soft:#FBE4D8}
+:root[data-palette="wood"]{--bg:#F2ECE4;--sf:#FCF9F5;--ink:#29211B;--sub:#74665B;--line:#E1D7CC;--ac:#7A5438;--ac-t:#fff;--ac-soft:#EAE0D5}
+:root[data-palette="ocean"]{--bg:#EBF4F8;--sf:#F9FCFE;--ink:#162A36;--sub:#5B7485;--line:#D3E4EE;--ac:#1B769E;--ac-t:#fff;--ac-soft:#D6ECF6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101613;--sf:#18211C;--ink:#E6EEE8;--sub:#92A398;--line:#27332C;--ac:#7CCBA1;--ac-t:#0E1A13;--ac-soft:#1F3A2C;--warn:#FF8A66;--warn-soft:#3A2119;--sun:#F2CF6B;--sun-soft:#3A3114}}
+:root[data-theme="dark"]{--bg:#101613;--sf:#18211C;--ink:#E6EEE8;--sub:#92A398;--line:#27332C;--ac:#7CCBA1;--ac-t:#0E1A13;--ac-soft:#1F3A2C;--warn:#FF8A66;--warn-soft:#3A2119;--sun:#F2CF6B;--sun-soft:#3A3114}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hidden{display:none!important}
+.wrap{max-width:480px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16px calc(108px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:flex-start;justify-content:space-between;margin:2px 0 10px;gap:8px}
+.brand-wrap{display:inline-flex;align-items:center;gap:7px}
+.brand-house{width:22px;height:22px;color:var(--ac);flex-shrink:0}
+.brand{display:inline-block;font-size:23px;margin:0;font-weight:900;letter-spacing:-.04em;line-height:1.15;color:var(--ink)}
+.top small{display:block;font-size:12px;color:var(--sub);font-weight:500;margin:5px 0 0 1px}
+.top small.err{color:var(--warn)}
+.top-r{display:flex;align-items:center;flex-shrink:0}
+.ibtn{background:var(--sf);border:1px solid var(--line);color:var(--ink);border-radius:12px;height:34px;min-width:34px;padding:0 10px;font-size:13px;font-weight:700;margin-left:6px}
+.ddays{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0 0}
+.dday{display:inline-flex;align-items:center;gap:4px;background:var(--sf);border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700;color:var(--sub)}
+.dday b{color:var(--ac);font-weight:900;font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+.stat{background:var(--sf);border:1px solid var(--line);border-radius:14px;padding:8px 6px;text-align:center}
+.stat b{display:block;font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+.stat span{font-size:11px;color:var(--sub);font-weight:700}
+.stat.warn b{color:var(--warn)}
+.hero{position:relative}
+.sr{width:100%;height:54px;border-radius:18px;border:2px solid var(--ink);background:var(--sf);color:var(--ink);padding:0 48px 0 18px;font-size:16px;font-weight:600}
+.sr::placeholder{color:var(--sub);font-weight:500}
+.sr:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 4px var(--ac-soft)}
+.clr{position:absolute;right:7px;top:7px;width:40px;height:40px;border-radius:50%;border:0;background:var(--ac-soft);color:var(--ac);font-size:17px;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 4px}
+.chip{border:1px solid var(--line);background:var(--sf);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600}
+.chip.on{border-color:var(--ac);background:var(--ac-soft);color:var(--ac)}
+.chip.add{border-style:dashed;color:var(--ac)}
+.cap{font-size:12px;color:var(--sub);margin:12px 4px 6px;font-weight:600}
+.list{background:var(--sf);border-radius:18px;border:1px solid var(--line);overflow:hidden}
+.sw-wrap{position:relative;border-top:1px solid var(--line);overflow:hidden}
+.sw-wrap:first-child{border-top:0}
+.sw-bg{position:absolute;inset:0;background:var(--warn);color:#fff;display:flex;align-items:center;justify-content:flex-end;padding-right:18px;font-size:13px;font-weight:800}
+.sw-bg button{background:none;border:0;color:#fff;font-weight:800;font-size:13px;padding:6px 8px;min-width:104px;height:100%;display:flex;align-items:center;justify-content:center}
+.sw-wrap.open .row{transform:translateX(-104px)}
+.sw-wrap.open .sw-bg{opacity:1}
+.sw-bg{opacity:1;transition:opacity .16s ease}
+.sw-wrap .row{will-change:transform}
+.row{position:relative;z-index:1;background:var(--sf);display:flex;align-items:center;gap:8px;padding:9px 12px;transition:transform .16s ease;touch-action:pan-y}
+.row.dragging{transition:none}
+.r-col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.r-main{display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:none;border:0;padding:0;text-align:left;max-width:100%}
+.r-name{font-weight:700;font-size:15px;line-height:1.3;word-break:break-word}
+.r-loc{display:inline-flex;align-items:center;gap:3px;background:var(--ac-soft);color:var(--ac);border-radius:999px;padding:2px 9px 2px 6px;font-size:12px;font-weight:700;border:0;margin-top:1px}
+.r-loc svg{width:12px;height:12px}
+.r-meta{font-size:11px;color:var(--sub);line-height:1.3}
+.r-side{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.mini-btn{border:1px solid var(--line);background:var(--bg);color:var(--sub);border-radius:10px;padding:5px 8px;font-size:11px;font-weight:700;white-space:nowrap}
+.mini-btn.buy{border-color:var(--ac);background:var(--ac-soft);color:var(--ac)}
+.mini-btn.refill{border-color:var(--ac);color:var(--ac);background:var(--sf)}
+.bd{display:inline-block;font-size:10px;font-weight:800;border-radius:6px;padding:1px 6px;margin-left:5px;vertical-align:1px;white-space:nowrap}
+.bd.low{background:var(--warn-soft);color:var(--warn)}
+.bd.soon{background:var(--sun-soft);color:var(--sun)}
+.qty{display:flex;align-items:center;gap:2px;flex-shrink:0}
+.qty button{width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:16px;font-weight:700;line-height:1}
+.qty b{min-width:24px;text-align:center;font-size:15px;font-variant-numeric:tabular-nums}
+.gh{display:flex;justify-content:space-between;align-items:center;margin:16px 4px 6px}
+.gh b{font-size:14px}.gh span{color:var(--sub);font-size:12px;font-weight:600;margin-left:5px}
+.sub{display:flex;justify-content:space-between;align-items:center;margin:8px 4px 4px;font-size:12px;font-weight:700;color:var(--sub)}
+.tx{background:none;border:0;color:var(--ac);font-weight:700;font-size:12px;padding:4px}
+.empty{text-align:center;color:var(--sub);padding:36px 12px}
+.empty p{margin:0 0 14px;font-size:14px}
+.ill{width:96px;height:96px;display:block;margin:0 auto 14px}
+.btn{width:100%;height:50px;border:0;border-radius:16px;background:var(--ac);color:var(--ac-t);font-weight:800;font-size:15px}
+.btn.small{height:38px;width:auto;padding:0 14px;font-size:13px;flex-shrink:0}
+.btn.ghost{background:none;border:1.5px solid var(--line);color:var(--ink)}
+.btn.danger{color:var(--warn)}
+.btn:disabled{opacity:.6}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--sf);border-top:1px solid var(--line);padding:6px 12px calc(6px + env(safe-area-inset-bottom));z-index:10}
+.nav-in{display:flex;max-width:480px;margin:0 auto;gap:6px}
+.nav button{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:700;color:var(--sub);padding:7px 0;border-radius:14px;position:relative}
+.nav button.on{color:var(--ac);background:var(--ac-soft)}
+.nav .add{background:var(--ac);color:var(--ac-t)}
+.dot{position:absolute;top:2px;left:calc(50% + 6px);background:var(--warn);color:#fff;border-radius:999px;font-size:10px;min-width:16px;height:16px;line-height:16px;padding:0 4px}
+.ov{position:fixed;inset:0;background:rgba(10,16,12,.45);display:flex;align-items:flex-end;justify-content:center;z-index:30;overscroll-behavior:contain;touch-action:none}
+.sh{width:100%;max-width:480px;background:var(--sf);border-radius:26px 26px 0 0;padding:0 20px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;animation:up .22s ease}
+.sh-head{touch-action:none;cursor:grab;margin:0 -20px;padding:10px 20px 2px;user-select:none;-webkit-user-select:none}
+.grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
+.sh h2{margin:0 0 14px;font-size:18px}
+.lb{display:block;font-size:13px;font-weight:700;color:var(--sub);margin:0 0 6px 2px}
+.in{width:100%;height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font-size:15px;margin-bottom:12px}
+.in:focus{outline:none;border-color:var(--ac)}
+.line{display:flex;align-items:center;justify-content:space-between;margin:2px 0 14px}
+.line .lb{margin:0}
+.step{display:flex;align-items:center;gap:4px}
+.step button{width:42px;height:42px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);font-size:19px;font-weight:700}
+.step input{width:56px;height:42px;text-align:center;border:0;background:none;font-size:19px;font-weight:800;color:var(--ink);padding:0}
+.hint{font-size:12px;color:var(--sub);margin:-6px 2px 14px}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sub);margin:0 0 14px}
+.chk input{width:18px;height:18px;margin:0}
+.two{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:6px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:16px;display:flex;gap:14px;align-items:center;font-size:14px;z-index:40;max-width:92vw}
+.toast button{background:none;border:0;color:var(--ac);font-weight:800;padding:0;filter:brightness(1.4)}
+.upd{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));background:var(--ac);color:var(--ac-t);padding:10px 12px 10px 16px;border-radius:16px;display:flex;gap:12px;align-items:center;font-size:14px;font-weight:700;z-index:35;max-width:92vw;white-space:nowrap}
+.upd button{background:var(--ac-t);color:var(--ac);border:0;border-radius:10px;padding:7px 12px;font-weight:800;font-size:13px}
+.history-box{border:1px solid var(--line);border-radius:14px;padding:12px;margin:2px 0 14px;background:var(--bg)}
+.history-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:8px}
+.history-head span,.history-empty{font-size:12px;color:var(--sub)}
+.history-row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:12px;color:var(--sub)}
+.history-row b{color:var(--ac);white-space:nowrap}
+.history-empty{margin:8px 0 2px;line-height:1.5}
+.foot{margin:24px 0 0;text-align:center;font-size:12px;color:var(--sub)}
+.foot button{background:none;border:0;color:var(--ac);font-weight:700;font-size:12px;padding:2px 4px}
+.login{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;text-align:center}
+.login .box{width:100%;max-width:340px}
+.logo{width:64px;height:64px;margin-bottom:14px}
+.login h1{margin:0 0 4px;font-size:26px;font-weight:800}
+.login p{margin:0 0 22px;color:var(--sub);font-size:14px}
+.login .in{height:56px;text-align:center;font-size:22px;letter-spacing:6px;font-weight:700}
+.msg{min-height:20px;font-size:13px;color:var(--warn);margin:-4px 0 10px}
+.updated{margin-top:16px;font-size:12px;color:var(--sub)}
+.addrow{display:flex;gap:8px;margin:0 0 10px}
+.addrow .in{margin:0;flex:1}
+.lp-sel{font-size:14px;font-weight:700;color:var(--ac);margin:2px 2px 14px}
+html.lock,html.lock body{overflow:hidden;overscroll-behavior:none}
+@keyframes up{from{transform:translateY(100%)}to{transform:translateY(0)}}
+</style>
+</head>
+<body>
+<div id="lock" class="login hidden">
+  <div class="box">
+    <svg class="logo" viewBox="0 0 64 64"><rect width="64" height="64" rx="20" fill="var(--ac)" stroke="none"/><path d="M18 31l14-11 14 11v14a2 2 0 0 1-2 2H20a2 2 0 0 1-2-2z" stroke="var(--ac-t)" stroke-width="3"/><path d="M28 47V37h8v10" stroke="var(--ac-t)" stroke-width="3"/></svg>
+    <h1>뽀송하우스</h1>
+    <p>가족 비밀번호를 입력해 주세요</p>
+    <input id="pw" class="in" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••••">
+    <div id="lockMsg" class="msg"></div>
+    <button id="go" class="btn">열기</button>
+    <div class="updated" id="verLock"></div>
+  </div>
+</div>
+
+<div id="app" class="wrap hidden">
+  <div class="top">
+    <div>
+      <div class="brand-wrap">
+        <svg class="brand-house" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20z"/><path d="M9.5 21.5v-6h5v6"/></svg>
+        <h1 class="brand">뽀송하우스</h1>
+      </div>
+      <div class="ddays" id="ddays"></div>
+      <small id="status">연결 중…</small>
+    </div>
+    <div class="top-r">
+      <button id="modeBtn" class="ibtn" aria-label="밝기 모드">◐</button>
+      <button id="themeSheetBtn" class="ibtn">색테마</button>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="hero">
+    <input id="search" class="sr" type="search" placeholder="뭘 찾으세요? (ㄱㅈㄱ도 돼요)" autocomplete="off" enterkeyhint="search">
+    <button id="clr" class="clr hidden" aria-label="지우기">✕</button>
+  </div>
+  <div id="view"></div>
+  <div class="foot">버전 <span id="verApp"></span> · <button id="outBtn">나가기</button></div>
+  <datalist id="nameList"></datalist>
+  <datalist id="foodList"></datalist>
+</div>
+
+<nav id="nav" class="nav hidden"><div class="nav-in">
+  <button data-tab="all" class="on"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/></svg>전체</button>
+  <button data-tab="loc"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>위치별</button>
+  <button data-tab="food"><svg viewBox="0 0 24 24"><path d="M8 3h8M9 3v3M15 3v3M7 6h10a1 1 0 0 1 1 1v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V7a1 1 0 0 1 1-1z"/><path d="M9 12h6"/></svg>식료품</button>
+  <button data-tab="todo"><svg viewBox="0 0 24 24"><path d="M4 5h2l2 10h9l2-7H7"/><circle cx="10" cy="19" r="1.2"/><circle cx="17" cy="19" r="1.2"/></svg>장볼까요<span id="dot" class="dot hidden"></span></button>
+  <button id="navAdd" class="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>등록</button>
+</div></nav>
+
+<div id="upd" class="upd hidden"><span>✨ 새 버전이 있어요</span><button id="updBtn">새로고침</button></div>
+<div id="ov" class="ov hidden"><div class="sh" id="sh"><div class="sh-head" id="shHead"><div class="grab"></div><h2 id="shT"></h2></div><div id="shB"></div></div></div>
+<div id="toast" class="toast hidden"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, setDoc, increment, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const BUILD = "2026.12.04.6";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDL7vgWC9GEdhyIpX01g0vuMBh-kubNW_I",
+  authDomain: "bbosong-house.firebaseapp.com",
+  projectId: "bbosong-house",
+  storageBucket: "bbosong-house.appspot.com",
+  messagingSenderId: "572222795540",
+  appId: "1:572222795540:web:e9a28e1d67066f19789c01"
+};
+const FAMILY_EMAIL = "family@bbosong-house.app";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) });
+const col = collection(db, "items");
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const norm = s => String(s).toLowerCase().replace(/\s/g, "");
+const ko = (a, b) => a.localeCompare(b, "ko");
+const ls = {
+  get: k => { try { return localStorage.getItem(k); } catch { return null; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }
+};
+const SOON = 14;
+const PIN = `<svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>`;
+let allItems = [], allFoods = [], tab = "all", unsub = null, toastTimer = null;
+
+$("verLock").textContent = "버전 " + BUILD;
+$("verApp").textContent = BUILD;
+
+const roomOf = l => l.trim().split(/\s+/)[0] || l;
+const spotOf = l => l.trim().split(/\s+/).slice(1).join(" ");
+
+function getChosung(str) {
+  const cho = ["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+  let r = "";
+  for (let i = 0; i < str.length; i++) {
+    const c = str.charCodeAt(i) - 44032;
+    r += (c > -1 && c < 11172) ? cho[Math.floor(c / 588)] : str.charAt(i);
+  }
+  return r.toLowerCase().replace(/\s/g, "");
+}
+
+function matchQuery(item, q) {
+  if (!q) return true;
+  const n = norm(item.name), l = norm(item.loc), m = norm(item.memo);
+  return n.includes(q) || l.includes(q) || m.includes(q) || getChosung(n).includes(q) || getChosung(l).includes(q);
+}
+
+/* ---------- 새 버전 알림 ---------- */
+async function checkUpdate() {
+  try {
+    const r = await fetch(location.pathname, { cache: "no-store" });
+    if (!r.ok) return;
+    const m = (await r.text()).match(/const BUILD = "([^"]+)"/);
+    if (m && m[1] !== BUILD) $("upd").classList.remove("hidden");
+  } catch {}
+}
+setTimeout(checkUpdate, 4000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) checkUpdate(); });
+setInterval(checkUpdate, 600000);
+$("updBtn").onclick = () => location.reload();
+
+/* ---------- 테마 (색테마 + 밝기 모드) ---------- */
+const PALETTES = {
+  sage: "🌿 뽀송 세이지",
+  peach: "🍑 크림 피치",
+  wood: "🪵 웜 코지",
+  ocean: "🌊 여름 쿨블루"
+};
+function applyTheme() {
+  const p = ls.get("bb-palette") || "sage";
+  const m = ls.get("bb-theme") || "auto";
+  if (p === "sage") document.documentElement.removeAttribute("data-palette");
+  else document.documentElement.setAttribute("data-palette", p);
+
+  if (m === "auto") document.documentElement.removeAttribute("data-theme");
+  else document.documentElement.setAttribute("data-theme", m);
+
+  const bg = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
+  document.querySelector('meta[name="theme-color"]').setAttribute("content", bg);
+  $("modeBtn").textContent = m === "auto" ? "◐" : m === "dark" ? "●" : "○";
+}
+$("modeBtn").onclick = () => {
+  const o = ["auto", "light", "dark"];
+  const n = o[(o.indexOf(ls.get("bb-theme") || "auto") + 1) % 3];
+  ls.set("bb-theme", n);
+  applyTheme();
+  toast("밝기: " + { auto: "자동", light: "라이트", dark: "다크" }[n]);
+};
+$("themeSheetBtn").onclick = () => {
+  const cur = ls.get("bb-palette") || "sage";
+  openSheet("색테마 변경", `
+    <div class="chips" style="margin:0 0 16px">
+      ${Object.entries(PALETTES).map(([k, label]) => `<button type="button" class="chip${k === cur ? " on" : ""}" data-pal="${k}">${esc(label)}</button>`).join("")}
+    </div>
+    <p class="hint">선택한 색테마는 이 기기에 저장돼요.</p>`);
+  $("shB").querySelectorAll("[data-pal]").forEach(btn => {
+    btn.onclick = () => {
+      ls.set("bb-palette", btn.dataset.pal);
+      applyTheme();
+      closeSheet();
+      toast(`${PALETTES[btn.dataset.pal]} 테마로 바꿨어요`);
+    };
+  });
+};
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);
+applyTheme();
+
+/* ---------- 슬림 디데이 2개 (아기 · 결혼 기념일) ---------- */
+function getDDays() {
+  try { return JSON.parse(ls.get("bb-ddays") || "{}"); } catch { return {}; }
+}
+function formatDday(dateStr) {
+  if (!dateStr) return "설정";
+  const [y, m, d] = dateStr.split("-").map(Number);
+  if (!y) return "설정";
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const target = new Date(y, m - 1, d);
+  const diff = Math.round((target - today) / 86400000);
+  if (diff === 0) return "D-Day";
+  return diff > 0 ? `D-${diff}` : `D+${Math.abs(diff)}`;
+}
+function openDdayEdit(key, label) {
+  const cur = getDDays()[key] || "";
+  openSheet(`${label} 날짜`, `
+    <label class="lb" for="ddIn">${esc(label)} 기준일</label>
+    <input id="ddIn" class="in" type="date" value="${esc(cur)}">
+    <div class="two">
+      <button id="ddClear" class="btn ghost danger">초기화</button>
+      <button id="ddSave" class="btn">저장</button>
+    </div>`);
+  $("ddClear").onclick = () => {
+    const next = getDDays(); delete next[key]; ls.set("bb-ddays", JSON.stringify(next));
+    closeSheet(); renderDdays(); toast(`${label} 날짜를 지웠어요`);
+  };
+  $("ddSave").onclick = () => {
+    const v = $("ddIn").value;
+    const next = getDDays();
+    if (v) next[key] = v; else delete next[key];
+    ls.set("bb-ddays", JSON.stringify(next));
+    closeSheet(); renderDdays(); toast(`${label} 날짜를 저장했어요`);
+  };
+}
+function renderDdays() {
+  const d = getDDays();
+  $("ddays").innerHTML = `
+    <button type="button" class="dday" data-dd="baby" data-label="아기">👶 <b>${esc(formatDday(d.baby))}</b></button>
+    <button type="button" class="dday" data-dd="wedding" data-label="결혼 기념일">💍 <b>${esc(formatDday(d.wedding))}</b></button>`;
+}
+$("ddays").addEventListener("click", e => {
+  const b = e.target.closest("[data-dd]");
+  if (b) openDdayEdit(b.dataset.dd, b.dataset.label);
+});
+renderDdays();
+
+/* ---------- 알림 / 시트 / 공유 ---------- */
+function toast(msg, label, fn) {
+  const t = $("toast");
+  clearTimeout(toastTimer);
+  t.innerHTML = `<span>${esc(msg)}</span>` + (label ? `<button id="toastBtn">${esc(label)}</button>` : "");
+  t.classList.remove("hidden");
+  if (label) $("toastBtn").onclick = () => { t.classList.add("hidden"); fn(); };
+  toastTimer = setTimeout(() => t.classList.add("hidden"), label ? 6000 : 2400);
+}
+function openSheet(title, html) {
+  $("shT").textContent = title;
+  $("shB").innerHTML = html;
+  const sh = $("sh");
+  sh.style.transition = ""; sh.style.transform = ""; sh.scrollTop = 0;
+  $("ov").classList.remove("hidden");
+  document.documentElement.classList.add("lock");
+}
+function closeSheet() {
+  $("ov").classList.add("hidden");
+  $("shB").innerHTML = "";
+  document.documentElement.classList.remove("lock");
+  const sh = $("sh");
+  sh.style.transition = ""; sh.style.transform = "";
+}
+$("ov").addEventListener("click", e => { if (e.target === $("ov")) closeSheet(); });
+$("shB").addEventListener("click", e => {
+  const b = e.target.closest("button[data-st]");
+  if (!b) return;
+  const el = $(b.dataset.for), min = Number(el.min || 0);
+  el.value = Math.max(min, (parseInt(el.value) || 0) + Number(b.dataset.st));
+});
+const stepper = (id, v, min) => `<div class="step"><button type="button" data-st="-1" data-for="${id}">−</button><input id="${id}" type="number" inputmode="numeric" min="${min}" value="${v}"><button type="button" data-st="1" data-for="${id}">＋</button></div>`;
+
+function shareText(text) {
+  if (navigator.share) navigator.share({ text }).catch(() => {});
+  else if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => toast("목록을 복사했어요")).catch(() => toast("복사하지 못했어요"));
+  else toast("복사하지 못했어요");
+}
+
+/* ---------- 보관 위치 피커 ---------- */
+function mountPicker(initial) {
+  const el = $("lp");
+  let room = initial ? roomOf(initial) : "", spot = initial ? spotOf(initial) : "", adding = "", exR = [], exS = [];
+  const cnt = {};
+  allItems.forEach(i => { const r = roomOf(i.loc); cnt[r] = (cnt[r] || 0) + 1; });
+  const rooms = () => [...new Set([...Object.keys(cnt), ...exR, ...(room ? [room] : [])])].sort((a, b) => (cnt[b] || 0) - (cnt[a] || 0) || ko(a, b));
+  const spots = () => [...new Set([...allItems.filter(i => roomOf(i.loc) === room).map(i => spotOf(i.loc)), ...exS.filter(x => x.r === room).map(x => x.n), ...(spot ? [spot] : [])])].filter(Boolean).sort(ko);
+  const val = () => room ? room + (spot ? " " + spot : "") : "";
+  const chip = (k, t, on) => `<button type="button" class="chip${on ? " on" : ""}" data-lp="${k}" data-v="${esc(t)}">${esc(t)}</button>`;
+  const addBox = k => adding === k ? `<div class="addrow"><input id="lpIn" class="in" maxlength="14" placeholder="${k === "r" ? "예: 작은방" : "예: 펜트리 2단"}" autocomplete="off"><button type="button" class="btn small" data-lp="ok${k}">추가</button></div>` : "";
+  function draw() {
+    el.innerHTML = `
+      <div class="lb">대분류 (방·구역)</div>
+      <div class="chips" style="margin:0 0 10px">${rooms().map(r => chip("r", r, r === room)).join("")}<button type="button" class="chip add" data-lp="add" data-v="r">＋ 추가</button></div>
+      ${addBox("r")}
+      ${room ? `<div class="lb">세부 위치 <span style="font-weight:500">(선택)</span></div>
+      <div class="chips" style="margin:0 0 10px">${spots().map(x => chip("s", x, x === spot)).join("")}<button type="button" class="chip add" data-lp="add" data-v="s">＋ 추가</button></div>
+      ${addBox("s")}` : ""}
+      <div class="lp-sel">${room ? "📍 " + esc(val()) : "대분류를 골라 주세요"}</div>`;
+    const i = $("lpIn"); if (i) i.focus();
+  }
+  function commit() {
+    const i = $("lpIn"); if (!i) return;
+    if (adding === "r") { const n = i.value.replace(/\s+/g, ""); if (n) { exR.push(n); room = n; spot = ""; } }
+    else { const n = i.value.trim().replace(/\s+/g, " "); if (n) { exS.push({ r: room, n }); spot = n; } }
+    adding = "";
+  }
+  el.onclick = e => {
+    const b = e.target.closest("[data-lp]"); if (!b) return;
+    const k = b.dataset.lp, v = b.dataset.v;
+    if (k === "r") { if (room !== v) { room = v; spot = ""; } adding = ""; }
+    else if (k === "s") { spot = spot === v ? "" : v; adding = ""; }
+    else if (k === "add") adding = adding === v ? "" : v;
+    else if (k === "okr" || k === "oks") commit();
+    draw();
+  };
+  el.onkeydown = e => { if (e.key === "Enter" && e.target.id === "lpIn") { e.preventDefault(); commit(); draw(); } };
+  draw();
+  return { get: val, set: l => { room = l ? roomOf(l) : ""; spot = l ? spotOf(l) : ""; adding = ""; draw(); } };
+}
+
+/* ---------- 인증 & Firestore ---------- */
+async function login() {
+  const pw = $("pw").value; if (!pw) return;
+  $("go").disabled = true; $("lockMsg").textContent = "";
+  try { await signInWithEmailAndPassword(auth, FAMILY_EMAIL, pw); $("pw").value = ""; }
+  catch (e) {
+    const c = e.code || "";
+    $("lockMsg").textContent = (c === "auth/invalid-credential" || c === "auth/wrong-password" || c === "auth/user-not-found") ? "비밀번호가 달라요" :
+      c === "auth/network-request-failed" ? "인터넷 연결을 확인해 주세요" :
+      c === "auth/too-many-requests" ? "너무 많이 틀렸어요. 잠시 후 다시 해주세요" : "로그인하지 못했어요 (" + c + ")";
+    $("pw").value = "";
+  }
+  $("go").disabled = false;
+}
+$("go").onclick = login;
+$("pw").onkeydown = e => { if (e.key === "Enter") login(); };
+$("outBtn").onclick = () => signOut(auth);
+onAuthStateChanged(auth, user => {
+  const on = !!user;
+  $("lock").classList.toggle("hidden", on);
+  ["app", "nav"].forEach(id => $(id).classList.toggle("hidden", !on));
+  if (on) start();
+  else { if (unsub) { unsub(); unsub = null; } allItems = []; allFoods = []; }
+});
+
+function start() {
+  if (unsub) return;
+  unsub = onSnapshot(col, snap => {
+    const all = snap.docs.map(d => {
+      const x = d.data() || {};
+      return {
+        id: d.id, kind: String(x.kind || ""), name: String(x.name || ""), loc: String(x.loc || ""),
+        count: x.count == null ? 1 : Math.max(0, Number(x.count) || 0),
+        min: Math.max(0, Number(x.min) || 0), buy: Math.max(0, Number(x.buy) || 0),
+        needBuy: !!x.needBuy,
+        exp: String(x.exp || ""), memo: String(x.memo || ""),
+        purchaseHistory: Array.isArray(x.purchaseHistory) ? x.purchaseHistory : []
+      };
+    }).filter(i => i.name).sort((a, b) => ko(a.name, b.name));
+    allFoods = all.filter(i => i.kind === "food");
+    allItems = all.filter(i => i.kind !== "food");
+    const s = $("status"); s.className = "";
+    s.textContent = snap.metadata.fromCache ? "오프라인 · 저장된 목록이에요" : "가족과 실시간 공유 중 · 물건 " + allItems.length + "개";
+    render();
+  }, () => {
+    const s = $("status"); s.className = "err"; s.textContent = "목록을 불러오지 못했어요 (권한 규칙 확인)";
+  });
+}
+function run(fn) {
+  Promise.resolve().then(fn).catch(() => {
+    const s = $("status"); s.className = "err"; s.textContent = "저장하지 못했어요. 인터넷과 권한을 확인해 주세요.";
+  });
+}
+const upd = (id, data) => run(() => updateDoc(doc(db, "items", id), data));
+
+function daysLeft(exp) {
+  if (!exp) return null;
+  const [y, m, d] = exp.split("-").map(Number); if (!y) return null;
+  const t = new Date(), today = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+  return Math.round((new Date(y, m - 1, d) - today) / 86400000);
+}
+const isLow = i => i.count <= 0 || (i.min > 0 && i.count <= i.min);
+const isFoodNeedBuy = i => i.count <= 0 || i.needBuy;
+const isSoon = i => { const d = daysLeft(i.exp); return d !== null && d <= SOON; };
+function badges(i) {
+  let h = "";
+  if (i.count <= 0) h += `<span class="bd low">다 씀</span>`;
+  else if (isLow(i)) h += `<span class="bd low">부족</span>`;
+  const d = daysLeft(i.exp);
+  if (d !== null && d < 0) h += `<span class="bd low">기한 지남</span>`;
+  else if (d !== null && d <= SOON) h += `<span class="bd soon">${d === 0 ? "오늘까지" : "D-" + d}</span>`;
+  return h;
+}
+function metaLine(i) {
+  const p = [];
+  if (i.exp) p.push("기한 " + i.exp.replaceAll("-", "."));
+  if (i.memo) p.push(esc(i.memo));
+  return p.length ? `<span class="r-meta">${p.join(" · ")}</span>` : "";
+}
+
+/* ---------- 물건/식료품 동작 ---------- */
+function changeQty(id, d) {
+  const it = allItems.find(i => i.id === id);
+  if (!it || it.count + d < 0) return;
+  upd(id, { count: increment(d) });
+}
+function addOrMerge(name, loc, count) {
+  const dup = allItems.find(i => norm(i.name) === norm(name) && norm(i.loc) === norm(loc));
+  if (dup) { upd(dup.id, { count: increment(count) }); toast(`이미 있어서 ${count}개 더했어요`); }
+  else { run(() => addDoc(col, { name, loc, count, min: 0, buy: 0, exp: "", memo: "", createdAt: new Date() })); toast("등록했어요 ✨"); }
+}
+function deleteItem(id) {
+  const it = allItems.find(i => i.id === id); if (!it) return;
+  const { id: _id, ...data } = it;
+  run(() => deleteDoc(doc(db, "items", id)));
+  toast(`'${it.name}' 삭제했어요`, "되돌리기", () => run(() => setDoc(doc(db, "items", id), data)));
+}
+function removeTodoItem(id) {
+  const it = allItems.find(i => i.id === id);
+  if (it) {
+    const prev = { count: it.count, min: it.min };
+    upd(id, { count: Math.max(1, it.min + 1), min: 0 });
+    toast(`'${it.name}' 장볼 목록에서 뺐어요`, "되돌리기", () => upd(id, prev));
+    return;
+  }
+  const fd = allFoods.find(i => i.id === id);
+  if (fd) {
+    const prev = { count: fd.count, needBuy: fd.needBuy };
+    upd(id, { count: Math.max(1, fd.count), needBuy: false });
+    toast(`'${fd.name}' 장볼 목록에서 뺐어요`, "되돌리기", () => upd(id, prev));
+  }
+}
+function refill(id) {
+  const it = allItems.find(i => i.id === id); if (!it) return;
+  const doIt = n => {
+    const entry = { qty: n, at: new Date().toISOString() };
+    const d = { count: increment(n), needBuy: false, purchaseHistory: arrayUnion(entry) };
+    if (!it.buy) d.buy = n;
+    upd(id, d);
+    toast(`${n}개 채웠어요`, "되돌리기", () => upd(id, { count: increment(-n), purchaseHistory: arrayRemove(entry) }));
+  };
+  if (it.buy > 0) doIt(it.buy);
+  else ask("채우기", `'${it.name}' 몇 개 구입했나요?`, 1, "number", v => doIt(Math.max(1, parseInt(v) || 1)));
+}
+function ask(title, label, val, type, cb) {
+  openSheet(title, `<label class="lb" for="qIn">${esc(label)}</label><input id="qIn" class="in" type="${type}" ${type === "number" ? 'inputmode="numeric" min="1"' : ""}><button id="qGo" class="btn">확인</button>`);
+  const el = $("qIn"); el.value = val; el.focus(); el.select();
+  const go = () => { const v = el.value.trim(); if (!v) return; closeSheet(); cb(v); };
+  $("qGo").onclick = go; el.onkeydown = e => { if (e.key === "Enter") go(); };
+}
+function openMoveLoc(item, cb) {
+  openSheet("위치 이동", `
+    <div class="lb" style="margin-bottom:10px">${esc(`'${item.name}' 어디로 옮길까요?`)}</div>
+    <div id="lp"></div>
+    <button id="mvGo" class="btn">이 위치로 이동</button>`);
+  const pk = mountPicker(item.loc);
+  $("mvGo").onclick = () => { const v = pk.get(); if (!v) return toast("대분류를 골라 주세요"); closeSheet(); cb(v); };
+}
+
+function foodQty(id, d) {
+  const it = allFoods.find(i => i.id === id);
+  if (!it || it.count + d < 0) return;
+  const nextCount = it.count + d;
+  const patch = { count: increment(d) };
+  if (nextCount > 0 && d > 0) patch.needBuy = false;
+  upd(id, patch);
+}
+function markFoodNeedBuy(id) {
+  const it = allFoods.find(i => i.id === id); if (!it) return;
+  upd(id, { needBuy: true });
+  toast(`'${it.name}' 장볼까요에 추가했어요 🛒`);
+}
+function addFood(name, count) {
+  const dup = allFoods.find(i => norm(i.name) === norm(name));
+  if (dup) { upd(dup.id, { count: increment(count), needBuy: false }); toast(`이미 있어서 ${count}개 더했어요`); }
+  else { run(() => addDoc(col, { kind: "food", name, loc: "", count, needBuy: false, createdAt: new Date() })); toast("식료품을 등록했어요 🍎"); }
+}
+function deleteFood(id) {
+  const it = allFoods.find(i => i.id === id); if (!it) return;
+  const { id: _id, ...data } = it;
+  run(() => deleteDoc(doc(db, "items", id)));
+  toast(`'${it.name}' 삭제했어요`, "되돌리기", () => run(() => setDoc(doc(db, "items", id), { ...data, kind: "food" })));
+}
+function openAddFood(pref) {
+  openSheet("식료품 등록", `
+    <label class="lb" for="fName">식료품 이름</label>
+    <input id="fName" class="in" list="foodList" placeholder="예: 우유, 계란, 분유" autocomplete="off">
+    <div class="line"><span class="lb">수량</span>${stepper("fCount", 1, 1)}</div>
+    <label class="chk"><input type="checkbox" id="fKeep"> 계속 추가하기</label>
+    <button id="fGo" class="btn">등록하기</button>`);
+  $("fName").value = pref || ""; if (!pref) $("fName").focus();
+  $("fGo").onclick = () => {
+    const name = $("fName").value.trim(), count = Math.max(1, parseInt($("fCount").value) || 1), keep = $("fKeep").checked;
+    if (!name) return toast("식료품 이름을 입력해 주세요");
+    addFood(name, count);
+    if (keep) { $("fName").value = ""; $("fCount").value = 1; $("fName").focus(); } else closeSheet();
+  };
+}
+function openEditFood(id) {
+  const it = allFoods.find(i => i.id === id); if (!it) return;
+  openSheet("식료품 수정", `
+    <label class="lb" for="gName">식료품 이름</label><input id="gName" class="in" autocomplete="off">
+    <div class="line"><span class="lb">남은 수량</span>${stepper("gCount", it.count, 0)}</div>
+    <div class="two"><button id="gDel" class="btn ghost danger">삭제</button><button id="gSave" class="btn">저장</button></div>`);
+  $("gName").value = it.name;
+  $("gDel").onclick = () => { closeSheet(); deleteFood(id); };
+  $("gSave").onclick = () => {
+    const name = $("gName").value.trim();
+    if (!name) return toast("이름은 비워둘 수 없어요");
+    const nextCount = Math.max(0, parseInt($("gCount").value) || 0);
+    closeSheet();
+    upd(id, { name, count: nextCount, ...(nextCount > 0 ? { needBuy: false } : {}) });
+    toast("저장했어요");
+  };
+}
+
+function openAdd(pref) {
+  openSheet("물건 등록", `
+    <label class="lb" for="aName">물건 이름</label>
+    <input id="aName" class="in" list="nameList" placeholder="예: 기저귀 3단계" autocomplete="off">
+    <div id="lp"></div>
+    <div class="line"><span class="lb">수량</span>${stepper("aCount", 1, 1)}</div>
+    <label class="chk"><input type="checkbox" id="aKeep"> 계속 추가하기 (위치는 그대로 두고 이어서 등록)</label>
+    <button id="aGo" class="btn">등록하기</button>`);
+  const pk = mountPicker("");
+  $("aName").value = pref || ""; if (!pref) $("aName").focus();
+  $("aName").oninput = () => {
+    if (pk.get()) return;
+    const m = allItems.find(i => norm(i.name) === norm($("aName").value));
+    if (m) pk.set(m.loc);
+  };
+  $("aGo").onclick = () => {
+    const name = $("aName").value.trim(), loc = pk.get(), count = Math.max(1, parseInt($("aCount").value) || 1), keep = $("aKeep").checked;
+    if (!name) return toast("물건 이름을 입력해 주세요");
+    if (!loc) return toast("대분류(보관 위치)를 골라 주세요");
+    addOrMerge(name, loc, count);
+    if (keep) { $("aName").value = ""; $("aCount").value = 1; $("aName").focus(); } else closeSheet();
+  };
+}
+function openEdit(id) {
+  const it = allItems.find(i => i.id === id); if (!it) return;
+  openSheet("물품 수정", `
+    <label class="lb" for="eName">물건 이름</label><input id="eName" class="in" autocomplete="off">
+    <div id="lp"></div>
+    <div class="line"><span class="lb">남은 수량</span>${stepper("eCount", it.count, 0)}</div>
+    <div class="line"><span class="lb">부족 알림 수량</span>${stepper("eMin", it.min, 0)}</div>
+    <div class="hint">남은 수량이 이 숫자 이하가 되면 '장볼까요'에 올라와요. 0이면 다 썼을 때만 올라와요.</div>
+    <div class="line"><span class="lb">보통 사는 수량</span>${stepper("eBuy", it.buy, 0)}</div>
+    <div class="hint">정해두면 '채웠어요'를 한 번만 눌러도 이 수량만큼 채워져요. 0이면 매번 물어봐요.</div>
+    <label class="lb" for="eExp">소비기한 (선택)</label><input id="eExp" class="in" type="date">
+    <label class="lb" for="eMemo">메모 (선택)</label><input id="eMemo" class="in" placeholder="예: 개봉일 12/1" autocomplete="off">
+    <div class="history-box">
+      <div class="history-head"><b>🧾 구입 이력</b><span>${(it.purchaseHistory || []).length}건</span></div>
+      ${(it.purchaseHistory || []).length ? [...it.purchaseHistory].sort((a,b) => String(b.at || "").localeCompare(String(a.at || ""))).map(x => `<div class="history-row"><span>${esc(x.at ? new Date(x.at).toLocaleString("ko-KR", {year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit"}) : "날짜 정보 없음")}</span><b>+${Math.max(0, Number(x.qty) || 0)}개</b></div>`).join("") : `<p class="history-empty">아직 구입 이력이 없어요. 장볼까요에서 ‘채움’을 누르면 기록돼요.</p>`}
+    </div>
+    <div class="two"><button id="eDel" class="btn ghost danger">삭제</button><button id="eSave" class="btn">저장</button></div>`);
+  const pk = mountPicker(it.loc);
+  $("eName").value = it.name; $("eExp").value = it.exp; $("eMemo").value = it.memo;
+  $("eDel").onclick = () => { closeSheet(); deleteItem(id); };
+  $("eSave").onclick = () => {
+    const name = $("eName").value.trim(), loc = pk.get();
+    if (!name) return toast("이름은 비워둘 수 없어요");
+    if (!loc) return toast("대분류(보관 위치)를 골라 주세요");
+    closeSheet();
+    upd(id, {
+      name, loc, count: Math.max(0, parseInt($("eCount").value) || 0),
+      min: Math.max(0, parseInt($("eMin").value) || 0), buy: Math.max(0, parseInt($("eBuy").value) || 0),
+      exp: $("eExp").value || "", memo: $("eMemo").value.trim()
+    });
+    toast("저장했어요");
+  };
+}
+
+/* ---------- 렌더링 (컴팩트 행 + 우→좌 스와이프 삭제) ---------- */
+const swipeRow = (id, delAct, mainHtml, sideHtml, actionLabel = "🗑 삭제") => `
+  <div class="sw-wrap" data-sw-id="${esc(id)}" data-sw-act="${esc(delAct)}">
+    <div class="sw-bg"><button type="button" data-act="${esc(delAct)}" data-id="${esc(id)}">${esc(actionLabel)}</button></div>
+    <div class="row">${mainHtml}<div class="r-side">${sideHtml}</div></div>
+  </div>`;
+
+const row = (i, noLoc) => swipeRow(
+  i.id,
+  "del",
+  `<div class="r-col">
+    <button class="r-main" data-act="edit" data-id="${esc(i.id)}"><span class="r-name">${esc(i.name)}${badges(i)}</span></button>
+    ${noLoc ? "" : `<button class="r-loc" data-act="move" data-id="${esc(i.id)}">${PIN}${esc(i.loc)}</button>`}
+    ${metaLine(i)}
+  </div>`,
+  `<button type="button" class="mini-btn" data-act="move" data-id="${esc(i.id)}">이동</button>
+   <div class="qty"><button data-act="qty" data-d="-1" data-id="${esc(i.id)}" aria-label="하나 줄이기">−</button><b>${i.count}</b><button data-act="qty" data-d="1" data-id="${esc(i.id)}" aria-label="하나 늘리기">＋</button></div>`
+);
+
+const frow = i => {
+  const flagged = isFoodNeedBuy(i);
+  return swipeRow(
+    i.id,
+    "fdel",
+    `<div class="r-col">
+      <button class="r-main" data-act="fedit" data-id="${esc(i.id)}"><span class="r-name">${esc(i.name)}${flagged ? `<span class="bd low">사야해</span>` : ""}</span></button>
+    </div>`,
+    `<button type="button" class="mini-btn buy" data-act="fbuy" data-id="${esc(i.id)}">${flagged ? "✓ 사야해" : "사야해"}</button>
+     <div class="qty"><button data-act="fqty" data-d="-1" data-id="${esc(i.id)}" aria-label="하나 줄이기">−</button><b>${i.count}</b><button data-act="fqty" data-d="1" data-id="${esc(i.id)}" aria-label="하나 늘리기">＋</button></div>`
+  );
+};
+
+const EMPTY_ILL = `<svg class="ill" viewBox="0 0 100 100">
+  <circle cx="50" cy="35" r="14" fill="var(--ac-soft)" stroke="var(--ac)" stroke-width="2.5"/>
+  <circle cx="40" cy="23" r="5" fill="var(--ac-soft)" stroke="var(--ac)" stroke-width="2.5"/>
+  <circle cx="60" cy="23" r="5" fill="var(--ac-soft)" stroke="var(--ac)" stroke-width="2.5"/>
+  <circle cx="45" cy="34" r="1.5" fill="var(--ink)" stroke="none"/><circle cx="55" cy="34" r="1.5" fill="var(--ink)" stroke="none"/>
+  <path d="M48,39 Q50,41 52,39" stroke="var(--ink)" stroke-width="1.5"/>
+  <path d="M30,45 H70 L65,70 H35 Z" fill="var(--sf)" stroke="var(--ac)" stroke-width="2.5"/>
+  <circle cx="40" cy="78" r="4" fill="var(--ac-soft)" stroke="var(--ac)" stroke-width="2"/><circle cx="60" cy="78" r="4" fill="var(--ac-soft)" stroke="var(--ac)" stroke-width="2"/>
+  <path d="M22,45 H30 M18,40 Q22,40 22,45" stroke="var(--ac)" stroke-width="2.5"/></svg>`;
+
+const filtered = () => { const q = norm($("search").value); return allItems.filter(i => matchQuery(i, q)); };
+
+function renderFood() {
+  const v = $("view"), raw = $("search").value.trim(), q = norm(raw);
+  const list = allFoods.filter(i => matchQuery(i, q));
+  if (!allFoods.length) { v.innerHTML = `<div class="empty"><p>식료품을 등록해 보세요<br>위치 없이 개수만 관리해요</p><button class="btn small" data-act="fnew">첫 식료품 등록하기</button></div>`; return; }
+  if (!list.length) { v.innerHTML = `<div class="empty"><p>‘${esc(raw)}’ 식료품이 없어요</p><button class="btn small" data-act="fnew" data-q="${esc(raw)}">이 이름으로 등록하기</button></div>`; return; }
+  v.innerHTML = `<div class="gh"><div><b>🍎 식료품</b><span>${list.length}개</span></div></div><div class="list">${list.map(frow).join("")}</div>`;
+}
+
+function render() {
+  const raw = $("search").value.trim();
+  $("clr").classList.toggle("hidden", !raw);
+  document.querySelectorAll(".nav [data-tab]").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  const foodNeedN = allFoods.filter(isFoodNeedBuy).length;
+  const todoN = allItems.filter(i => isLow(i) || isSoon(i)).length + foodNeedN;
+  $("dot").textContent = todoN; $("dot").classList.toggle("hidden", !todoN);
+  $("nameList").innerHTML = [...new Set(allItems.map(i => i.name))].sort(ko).map(n => `<option value="${esc(n)}">`).join("");
+  $("foodList").innerHTML = [...new Set(allFoods.map(i => i.name))].sort(ko).map(n => `<option value="${esc(n)}">`).join("");
+  $("stats").innerHTML = `
+    <button class="stat" data-tab="all"><b>${allItems.length}</b><span>📦 물건</span></button>
+    <button class="stat${todoN ? " warn" : ""}" data-tab="todo"><b>${todoN}</b><span>🛒 장볼 것</span></button>
+    <button class="stat" data-tab="food"><b>${allFoods.length}</b><span>🍎 식료품</span></button>`;
+
+  if (tab === "food") { renderFood(); return; }
+
+  const list = filtered(), v = $("view");
+  if (!allItems.length && !allFoods.length) { v.innerHTML = `<div class="empty"><p>아직 등록된 물건이 없어요</p><button class="btn small" data-act="new">첫 물건 등록하기</button></div>`; return; }
+
+  if (tab === "todo") {
+    const q = norm($("search").value);
+    const lows = list.filter(isLow);
+    const foodBuys = allFoods.filter(i => isFoodNeedBuy(i) && matchQuery(i, q));
+    const soon = list.filter(isSoon).sort((a, b) => daysLeft(a.exp) - daysLeft(b.exp));
+    if (!lows.length && !foodBuys.length && !soon.length) { v.innerHTML = `<div class="empty">${EMPTY_ILL}<p style="font-weight:700;">모든 물건이 뽀송하게 채워져 있어요! 🧸🛒</p></div>`; return; }
+    let h = "";
+    const shareLines = [
+      ...lows.map(i => `- ${i.name} (${i.count <= 0 ? "다 씀" : "남은 " + i.count + "개"})`),
+      ...foodBuys.map(i => `- ${i.name} [식료품 · 남은 ${i.count}개]`)
+    ];
+    if (lows.length || foodBuys.length) {
+      const totalBuy = lows.length + foodBuys.length;
+      h += `<div class="gh"><div><b>🛒 장볼 물건 목록</b><span>${totalBuy}개</span></div><button class="tx" data-act="share">공유하기</button></div><div class="list">`;
+      lows.forEach(i => {
+        h += swipeRow(
+          i.id,
+          "tododel",
+          `<div class="r-col">
+            <button class="r-main" data-act="edit" data-id="${esc(i.id)}"><span class="r-name">${esc(i.name)}${badges(i)}</span></button>
+            <span class="r-meta">남은 ${i.count}개 · ${esc(i.loc)}</span>
+          </div>`,
+          `<button type="button" class="mini-btn refill" data-act="refill" data-id="${esc(i.id)}">${i.buy > 0 ? "＋" + i.buy + " 채움" : "채움"}</button>`,
+          "목록에서 빼기"
+        );
+      });
+      foodBuys.forEach(i => {
+        h += swipeRow(
+          i.id,
+          "tododel",
+          `<div class="r-col">
+            <button class="r-main" data-act="fedit" data-id="${esc(i.id)}"><span class="r-name">${esc(i.name)}<span class="bd low">사야해</span></span></button>
+            <span class="r-meta">식료품 · 남은 ${i.count}개</span>
+          </div>`,
+          `<button type="button" class="mini-btn refill" data-act="fqty" data-d="1" data-id="${esc(i.id)}">＋1 채움</button>`,
+          "목록에서 빼기"
+        );
+      });
+      h += `</div>`;
+      $("view").dataset.shareText = "🛒 사야 할 것\n" + shareLines.join("\n");
+    }
+    if (soon.length) h += `<div class="gh"><div><b>⏰ 소비기한 임박</b><span>${soon.length}개</span></div></div><div class="list">${soon.map(i => row(i, false)).join("")}</div>`;
+    v.innerHTML = h; return;
+  }
+
+  if (raw && !list.length) { v.innerHTML = `<div class="empty"><p>‘${esc(raw)}’ 등록된 물건이 없어요</p><button class="btn small" data-act="new" data-q="${esc(raw)}">이 이름으로 등록하기</button></div>`; return; }
+
+  if (tab === "all") {
+    let h = "";
+    if (!raw) {
+      let rec = []; try { rec = JSON.parse(ls.get("bb-recent") || "[]"); } catch {}
+      if (rec.length) h += `<div class="chips">${rec.map(r => `<button class="chip" data-act="recent" data-q="${esc(r)}">🕘 ${esc(r)}</button>`).join("")}</div>`;
+    }
+    h += `<div class="cap">${raw ? `‘${esc(raw)}’ 검색 결과 ${list.length}개` : `전체 ${list.length}개`}</div><div class="list">${list.map(i => row(i, false)).join("")}</div>`;
+    v.innerHTML = h; return;
+  }
+
+  const rooms = {};
+  list.forEach(i => { const r = roomOf(i.loc); rooms[r] = rooms[r] || {}; (rooms[r][i.loc] = rooms[r][i.loc] || []).push(i); });
+  v.innerHTML = Object.keys(rooms).sort(ko).map(r => {
+    const spots = rooms[r], n = Object.values(spots).reduce((a, x) => a + x.length, 0);
+    let h = `<div class="gh"><div><b>📍 ${esc(r)}</b><span>${n}개</span></div><button class="tx" data-act="renameRoom" data-room="${esc(r)}">방 이름 변경</button></div>`;
+    Object.keys(spots).sort(ko).forEach(l => {
+      const sp = spotOf(l);
+      if (sp) h += `<div class="sub"><span>${esc(sp)}</span><button class="tx" data-act="rename" data-loc="${esc(l)}">이름 변경</button></div>`;
+      h += `<div class="list">${spots[l].map(i => row(i, true)).join("")}</div>`;
+    });
+    return h;
+  }).join("");
+}
+
+/* ---------- 우→좌 스와이프: 삭제/목록 제외 버튼 노출 ---------- */
+function runDeleteAction(act, id) {
+  if (act === "del") deleteItem(id);
+  else if (act === "fdel") deleteFood(id);
+  else if (act === "tododel") removeTodoItem(id);
+}
+
+(() => {
+  let active = null, suppressed = false;
+  const view = $("view"), OPEN_X = 104, THRESHOLD = 42;
+
+  const closeRows = except => {
+    view.querySelectorAll(".sw-wrap.open").forEach(w => {
+      if (w !== except) { w.classList.remove("open"); const r = w.querySelector(":scope > .row"); if (r) r.style.transform = ""; }
+    });
+  };
+
+  view.addEventListener("pointerdown", e => {
+    const rowEl = e.target.closest(".sw-wrap > .row");
+    if (!rowEl) return;
+    const wrap = rowEl.parentElement;
+    active = { rowEl, wrap, startX:e.clientX, startY:e.clientY, dx:0, locked:false, wasOpen:wrap.classList.contains("open"), pointerId:e.pointerId };
+  });
+
+  view.addEventListener("pointermove", e => {
+    if (!active || e.pointerId !== active.pointerId) return;
+    const mx = e.clientX - active.startX, my = e.clientY - active.startY;
+    if (!active.locked) {
+      if (Math.abs(mx) > 10 && Math.abs(mx) > Math.abs(my) * 1.25) {
+        active.locked = true;
+        closeRows(active.wrap);
+        try { active.rowEl.setPointerCapture(e.pointerId); } catch {}
+      } else if (Math.abs(my) > 12) { active = null; return; }
+    }
+    if (!active.locked) return;
+    const base = active.wasOpen ? -OPEN_X : 0;
+    active.dx = Math.max(-OPEN_X, Math.min(0, base + mx));
+    active.rowEl.style.transform = `translateX(${active.dx}px)`;
+  });
+
+  const endSwipe = e => {
+    if (!active || (e && e.pointerId !== active.pointerId)) return;
+    const cur = active; active = null;
+    if (!cur.locked) return;
+    suppressed = true;
+    setTimeout(() => { suppressed = false; }, 260);
+    const open = cur.dx <= -THRESHOLD;
+    cur.wrap.classList.toggle("open", open);
+    cur.rowEl.style.transform = open ? `translateX(-${OPEN_X}px)` : "";
+    if (!open) cur.wrap.classList.remove("open");
+  };
+  view.addEventListener("pointerup", endSwipe);
+  view.addEventListener("pointercancel", endSwipe);
+
+  view.addEventListener("click", e => {
+    const actionButton = e.target.closest(".sw-bg [data-act]");
+    if (actionButton) {
+      e.stopPropagation();
+      const w = actionButton.closest(".sw-wrap");
+      const act = actionButton.dataset.act, id = actionButton.dataset.id;
+      w?.classList.remove("open");
+      runDeleteAction(act, id);
+      return;
+    }
+    if (suppressed) { e.stopPropagation(); e.preventDefault(); return; }
+    const b = e.target.closest("[data-act]"); if (!b) {
+      if (!e.target.closest(".sw-wrap")) closeRows(null);
+      return;
+    }
+    const a = b.dataset.act, id = b.dataset.id;
+    if (a === "qty") changeQty(id, Number(b.dataset.d));
+    if (a === "fqty") foodQty(id, Number(b.dataset.d));
+    if (a === "fbuy") markFoodNeedBuy(id);
+    if (a === "fedit") openEditFood(id);
+    if (a === "fdel") deleteFood(id);
+    if (a === "tododel") removeTodoItem(id);
+    if (a === "fnew") openAddFood(b.dataset.q || "");
+    if (a === "edit") openEdit(id);
+    if (a === "del") deleteItem(id);
+    if (a === "new") openAdd(b.dataset.q || "");
+    if (a === "share") shareText($("view").dataset.shareText || "");
+    if (a === "refill") refill(id);
+    if (a === "recent") { $("search").value = b.dataset.q; render(); }
+    if (a === "rename") {
+      const old = b.dataset.loc;
+      ask("세부 위치 이름 변경", `'${roomOf(old)}'의 세부 위치 이름`, spotOf(old), "text", v => {
+        const nl = roomOf(old) + " " + v.trim().replace(/\s+/g, " ");
+        if (nl === old) return;
+        allItems.filter(i => i.loc === old).forEach(i => upd(i.id, { loc: nl }));
+        toast("세부 위치 이름을 바꿨어요");
+      });
+    }
+    if (a === "renameRoom") {
+      const old = b.dataset.room;
+      ask("방 이름 변경", "새 방 이름 (띄어쓰기 없이)", old, "text", v => {
+        v = v.replace(/\s+/g, ""); if (!v || v === old) return;
+        allItems.filter(i => roomOf(i.loc) === old).forEach(i => { const sp = spotOf(i.loc); upd(i.id, { loc: v + (sp ? " " + sp : "") }); });
+        toast("방 이름을 바꿨어요");
+      });
+    }
+    if (a === "move") {
+      const it = allItems.find(i => i.id === id);
+      if (it) openMoveLoc(it, v => { if (v === it.loc) return; upd(id, { loc: v }); toast("보관 위치를 이동했어요 📍"); });
+    }
+  }, true);
+})();
+
+/* ---------- 이벤트 ---------- */
+const switchTab = nextTab => { tab = nextTab; render(); window.scrollTo(0, 0); };
+
+$("search").addEventListener("input", render);
+$("search").addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  const v = $("search").value.trim();
+  if (v && filtered().length) {
+    let rec = []; try { rec = JSON.parse(ls.get("bb-recent") || "[]"); } catch {}
+    ls.set("bb-recent", JSON.stringify([v, ...rec.filter(r => r !== v)].slice(0, 6)));
+  }
+  $("search").blur();
+});
+$("clr").onclick = () => { $("search").value = ""; render(); $("search").focus(); };
+document.querySelectorAll(".nav [data-tab]").forEach(b => { b.onclick = () => switchTab(b.dataset.tab); });
+$("stats").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) switchTab(b.dataset.tab); });
+$("navAdd").onclick = () => tab === "food" ? openAddFood("") : openAdd("");
+
+/* ---------- 시트 아래로 끌어 닫기 ---------- */
+(() => {
+  const sh = $("sh"), head = $("shHead"); let y0 = null, t0 = 0;
+  head.addEventListener("pointerdown", e => { y0 = e.clientY; t0 = Date.now(); sh.style.transition = "none"; try { head.setPointerCapture(e.pointerId); } catch {} });
+  head.addEventListener("pointermove", e => { if (y0 === null) return; sh.style.transform = `translateY(${Math.max(0, e.clientY - y0)}px)`; });
+  head.addEventListener("pointerup", e => {
+    if (y0 === null) return;
+    const dy = Math.max(0, e.clientY - y0), v = dy / Math.max(1, Date.now() - t0); y0 = null;
+    sh.style.transition = "transform .2s ease";
+    if (dy > 110 || (v > 0.6 && dy > 40)) { sh.style.transform = "translateY(100%)"; setTimeout(closeSheet, 190); }
+    else sh.style.transform = "";
+  });
+  head.addEventListener("pointercancel", () => { y0 = null; sh.style.transition = "transform .2s ease"; sh.style.transform = ""; });
+})();
+
+if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+</script>
+</body>
+</html>
